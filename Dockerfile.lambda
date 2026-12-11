@@ -1,0 +1,21 @@
+# Use the official Playwright image (Ubuntu-based, has modern glibc & browser dependencies)
+FROM mcr.microsoft.com/playwright/python:v1.64.1-jammy
+
+# Copy the Lambda Web Adapter
+COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:1.0.1 /lambda-adapter /opt/extensions/lambda-adapter
+
+# Set the port for the adapter
+ENV PORT=8000
+
+# Set the working directory
+WORKDIR /app
+
+# Copy requirements and install Python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the FastAPI application code
+COPY api.py .
+
+# Command to start the Uvicorn server
+CMD exec uvicorn --port=$PORT api:app

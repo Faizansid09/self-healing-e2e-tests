@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+env/
+.pytest_cache/
+
+# Environment variables
+.env
+.env.*
+
+# AWS / Docker
+.aws/
+*.log
+.DS_Store
